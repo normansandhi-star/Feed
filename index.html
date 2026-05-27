@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Poultry Intelligence Feed Simulator</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#0f172a;
+    color:#e2e8f0;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+h1{
+    color:#38bdf8;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#94a3b8;
+    line-height:1.7;
+    margin-bottom:30px;
+}
+
+.card{
+    background:#1e293b;
+    border-radius:20px;
+    padding:25px;
+    margin-bottom:25px;
+    box-shadow:0 8px 30px rgba(0,0,0,.25);
+}
+
+h2{
+    color:#f97316;
+    margin-top:0;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th, td{
+    padding:14px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+    text-align:center;
+}
+
+th{
+    background:#334155;
+}
+
+input{
+    width:90px;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    font-size:15px;
+}
+
+.result{
+    margin-top:25px;
+    background:#0f172a;
+    border-radius:18px;
+    padding:25px;
+}
+
+.highlight{
+    font-size:2rem;
+    font-weight:bold;
+    color:#22c55e;
+}
+
+.warning{
+    color:#f87171;
+    font-weight:bold;
+    font-size:1.1rem;
+}
+
+.good{
+    color:#4ade80;
+    font-weight:bold;
+    font-size:1.1rem;
+}
+
+.medium{
+    color:#facc15;
+    font-weight:bold;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:12px;
+    margin:8px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+.btn-primary{
+    background:#38bdf8;
+    color:#0f172a;
+}
+
+.btn-warning{
+    background:#f97316;
+    color:white;
+}
+
+.btn-success{
+    background:#22c55e;
+    color:#fff;
+}
+
+.note{
+    line-height:1.8;
+    color:#cbd5e1;
+    margin-top:20px;
+}
+
+.box{
+    background:#0f172a;
+    padding:20px;
+    border-radius:16px;
+    margin-top:20px;
+}
+
+.progress{
+    width:100%;
+    height:20px;
+    background:#1e293b;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:15px;
+}
+
+.bar{
+    height:100%;
+    width:0%;
+    background:#22c55e;
+    transition:.5s;
+}
+
+.footer{
+    margin-top:40px;
+    text-align:center;
+    color:#94a3b8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Poultry Intelligence Feed Simulator</h1>
+
+<p class="subtitle">
+Simulasi interaktif balancing pakan WL breeder berdasarkan konsep
+Energi Metabolisme (EM).
+Perhitungan ini merupakan hasil trial & error dari software formulasi pakan,
+yang kemudian disederhanakan agar lebih mudah dipahami secara praktis.
+</p>
+
+<div class="card">
+
+<h2>Input Formula Pakan WL</h2>
+
+<table>
+
+<tr>
+<th>Bahan</th>
+<th>EM</th>
+<th>Komposisi (%)</th>
+</tr>
+
+<tr>
+<td>Jagung</td>
+<td>3300</td>
+<td><input type="number" id="jagung" value="35"></td>
+</tr>
+
+<tr>
+<td>Dedak</td>
+<td>1800</td>
+<td><input type="number" id="dedak" value="20"></td>
+</tr>
+
+<tr>
+<td>Kulit Singkong</td>
+<td>2500</td>
+<td><input type="number" id="kulit" value="15"></td>
+</tr>
+
+<tr>
+<td>Daun Singkong</td>
+<td>1900</td>
+<td><input type="number" id="daun" value="10"></td>
+</tr>
+
+<tr>
+<td>Maggot</td>
+<td>3000</td>
+<td><input type="number" id="maggot" value="10"></td>
+</tr>
+
+<tr>
+<td>Konsentrat</td>
+<td>2500</td>
+<td><input type="number" id="konsentrat" value="5"></td>
+</tr>
+
+<tr>
+<td>Mineral</td>
+<td>0</td>
+<td><input type="number" id="mineral" value="5"></td>
+</tr>
+
+</table>
+
+<div style="margin-top:25px;">
+
+<button class="btn-primary" onclick="trialFormula()">
+🔄 Trial & Error Formula
+</button>
+
+<button class="btn-warning" onclick="resetFormula()">
+♻ Reset Formula
+</button>
+
+<button class="btn-success" onclick="formulaIdeal()">
+🔥 Formula Ideal WL
+</button>
+
+</div>
+
+<div class="result">
+
+<div>
+Target WL Breeder:
+<b>EM 2650–2800 kkal/kg</b>
+</div>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<div style="margin-top:20px;">
+<div id="hasil"></div>
+</div>
+
+<div class="note">
+WL bukan sekadar ayam petelur biasa.
+WL adalah ayam performa tinggi yang sangat sensitif terhadap:
+<ul>
+<li>Ketidakseimbangan energi</li>
+<li>Stress lingkungan</li>
+<li>Protein berlebihan</li>
+<li>Serat terlalu tinggi</li>
+<li>Suhu kandang</li>
+</ul>
+
+Karena itu balancing EM menjadi sangat penting.
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Insight Penting Untuk Investor</h2>
+
+<div class="box">
+
+Banyak orang berpikir:
+kulit singkong + daun singkong + maggot
+sudah cukup menjadi pakan breeder.
+
+Padahal kenyataannya:
+unggas modern dihitung berdasarkan:
+<ul>
+<li>Energi Metabolisme (EM)</li>
+<li>Protein</li>
+<li>Lysine</li>
+<li>Methionine</li>
+<li>Serat</li>
+<li>Calcium</li>
+</ul>
+
+Karena itu software formulasi pakan digunakan
+untuk melakukan balancing agar komposisi tetap linear.
+
+Tujuan akhirnya bukan sekadar ayam hidup,
+tetapi:
+<ul>
+<li>fertility stabil</li>
+<li>hatchability bagus</li>
+<li>stress rendah</li>
+<li>dan produksi DOC konsisten</li>
+</ul>
+
+</div>
+
+</div>
+
+<div class="footer">
+Poultry Intelligence System • Interactive Feed Simulation
+</div>
+
+</div>
+
+<script>
+
+function calculateEM(){
+
+let jagung = parseFloat(document.getElementById("jagung").value)||0;
+let dedak = parseFloat(document.getElementById("dedak").value)||0;
+let kulit = parseFloat(document.getElementById("kulit").value)||0;
+let daun = parseFloat(document.getElementById("daun").value)||0;
+let maggot = parseFloat(document.getElementById("maggot").value)||0;
+let konsentrat = parseFloat(document.getElementById("konsentrat").value)||0;
+let mineral = parseFloat(document.getElementById("mineral").value)||0;
+
+let total =
+jagung + dedak + kulit + daun + maggot + konsentrat + mineral;
+
+let em = (
+(jagung*3300)+
+(dedak*1800)+
+(kulit*2500)+
+(daun*1900)+
+(maggot*3000)+
+(konsentrat*2500)
+)/100;
+
+let hasil = "";
+
+hasil += "<h2 class='highlight'>"+Math.round(em)+" kkal/kg</h2>";
+
+hasil += "<p><b>Total Formula:</b> "+total+"%</p>";
+
+if(em >= 2650 && em <= 2800){
+
+hasil += "<p class='good'>✔ Formula sudah mendekati ideal untuk WL breeder.</p>";
+
+document.getElementById("bar").style.width="95%";
+document.getElementById("bar").style.background="#22c55e";
+
+}else if(em >= 2400 && em < 2650){
+
+hasil += "<p class='medium'>⚠ EM masih kurang. Ayam bisa kurang performa.</p>";
+
+document.getElementById("bar").style.width="70%";
+document.getElementById("bar").style.background="#facc15";
+
+}else{
+
+hasil += "<p class='warning'>❌ Formula terlalu jauh dari target WL.</p>";
+
+document.getElementById("bar").style.width="40%";
+document.getElementById("bar").style.background="#ef4444";
+
+}
+
+document.getElementById("hasil").innerHTML=hasil;
+
+}
+
+function resetFormula(){
+
+document.getElementById("jagung").value=35;
+document.getElementById("dedak").value=20;
+document.getElementById("kulit").value=15;
+document.getElementById("daun").value=10;
+document.getElementById("maggot").value=10;
+document.getElementById("konsentrat").value=5;
+document.getElementById("mineral").value=5;
+
+calculateEM();
+
+}
+
+function formulaIdeal(){
+
+document.getElementById("jagung").value=42;
+document.getElementById("dedak").value=18;
+document.getElementById("kulit").value=10;
+document.getElementById("daun").value=8;
+document.getElementById("maggot").value=10;
+document.getElementById("konsentrat").value=7;
+document.getElementById("mineral").value=5;
+
+calculateEM();
+
+}
+
+function trialFormula(){
+
+document.getElementById("jagung").value=Math.floor(Math.random()*20)+30;
+document.getElementById("dedak").value=Math.floor(Math.random()*15)+10;
+document.getElementById("kulit").value=Math.floor(Math.random()*15)+5;
+document.getElementById("daun").value=Math.floor(Math.random()*10)+5;
+document.getElementById("maggot").value=Math.floor(Math.random()*10)+5;
+document.getElementById("konsentrat").value=Math.floor(Math.random()*8)+3;
+document.getElementById("mineral").value=5;
+
+calculateEM();
+
+}
+
+document.querySelectorAll("input").forEach(input=>{
+input.addEventListener("input",calculateEM);
+});
+
+calculateEM();
+
+</script>
+
+</body>
+</html>
